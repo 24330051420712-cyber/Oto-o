@@ -1,0 +1,112 @@
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      background: linear-gradient(135deg, #b22222, #ff8c00, #ffd700);
+      background-attachment: fixed;
+    }
+
+
+    .container {
+      width: 100%;
+      display: flex;
+      padding: 30px;
+      gap: 30px;
+    }
+
+    .content {
+      flex: 3;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px;
+      border-radius: 10px;
+      border: 3px solid #daa520;
+    }
+
+    .sidebar {
+      flex: 1;
+      background: white;
+      border-radius: 10px;
+      border: 3px solid #ff8c00;
+      padding: 20px;
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #b22222;
+      border-bottom: 2px solid #daa520;
+      padding-bottom: 5px;
+    }
+
+    p {
+      text-align: justify;
+      line-height: 1.6;
+    }
+
+    ul li {
+      margin-bottom: 8px;
+    }
+
+    .indice-title {
+      font-weight: bold;
+      font-size: 20px;
+      color: #b22222;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .indice a {
+      text-decoration: none;
+      color: black;
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .indice a:hover {
+      color: #ff8c00;
+    }
+
+    .imagen {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .imagen img {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 10px;
+      border: 3px solid #daa520;
+    }
+
+    /* FAQ */
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: #ff8c00;
+      color: white;
+      border: none;
+      padding: 10px;
+      margin-top: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .faq-answer {
+      display: none;
+      background: #fff4e6;
+      padding: 10px;
+      margin-top: 5px;
+      border-left: 4px solid #b22222;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+  

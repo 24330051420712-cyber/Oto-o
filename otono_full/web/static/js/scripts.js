@@ -1,0 +1,143 @@
+
+  const questions = document.querySelectorAll(".faq-question");
+  questions.forEach(question => {
+    question.addEventListener("click", () => {
+      const answer = question.nextElementSibling;
+      answer.style.display = answer.style.display === "block" ? "none" : "block";
+    });
+  });
+
+
+  const translateBtn = document.getElementById("translateBtn");
+  let spanish = true;
+
+  // 🔵 Diccionario de traducción completo
+  const dictionary = {
+    // TITULO
+    "Otoño": "Autumn",
+
+    // INTRO
+    "Te explicamos todo sobre el otoño, sus características y cuándo ocurre en cada hemisferio. Además, cuáles son las otras estaciones del año.":
+    "We explain everything about autumn, its characteristics, and when it occurs in each hemisphere. We also describe the other seasons of the year.",
+
+    // SECCIÓN 1
+    "¿Qué es el otoño?": "What is autumn?",
+    "El otoño es una de las cuatro estaciones del año, ubicada entre el verano y el invierno en el ciclo estacional. Se caracteriza por el descenso paulatino de las temperaturas, el acortamiento de las horas de sol y la caída de las hojas de los árboles caducifolios.":
+    "Autumn is one of the four seasons of the year, located between summer and winter in the seasonal cycle. It is characterized by gradually decreasing temperatures, shorter daylight hours, and the falling of deciduous leaves.",
+
+    "Como ocurre con el resto de las estaciones, el otoño tiene lugar una vez al año, en un lapso fijo de más o menos tres meses, establecido en cada hemisferio del planeta de manera opuesta: en el hemisferio norte comprende los meses de septiembre, octubre y noviembre, mientras que en el hemisferio sur comprende los meses de marzo, abril y mayo. El otoño abarca desde el equinoccio de otoño hasta el solsticio de invierno de cada año.":
+    "Like the other seasons, autumn occurs once a year over a period of about three months, set in opposite months in each hemisphere: September, October, and November in the Northern Hemisphere, and March, April, and May in the Southern Hemisphere. Autumn spans from the autumn equinox to the winter solstice.",
+
+    "El nombre otoño proviene del latín autumnus, compuesto por las voces auctus (derivado del verbo augeo, “aumentar”) y annus (“año”). Los antiguos romanos lo consideraban el punto de apogeo del año, es decir, el lapso en el que alcanza su plenitud, dado que con esta estación se inicia el declive del ciclo que conduce al invierno y a la hibernación de muchas especies.":
+    "The word autumn comes from the Latin *autumnus*, composed of *auctus* (from *augeo*, “increase”) and *annus* (“year”). The ancient Romans considered it the peak of the year, the moment of full maturity before the decline that leads to winter and the hibernation of many species.",
+
+    // CARACTERISTICAS
+    "Características del otoño": "Characteristics of autumn",
+    "Las temperaturas bajan y los días se acortan. Después del verano, las temperaturas comienzan a descender, las horas de sol se reducen y las noches se hacen más largas.":
+    "Temperatures drop and days become shorter. After summer, temperatures begin to fall, sunlight hours decrease, and nights become longer.",
+
+    "Las hojas de los árboles tienden a amarillear, secarse y caer.":
+    "Tree leaves tend to turn yellow, dry, and fall.",
+
+    "Las especies animales suelen almacenar comida o grasas corporales para resistir el invierno.":
+    "Animal species usually store food or body fat to survive the winter.",
+
+    "La actividad agrícola se dedica a la cosecha y recolección de los frutos.":
+    "Agricultural activity is dedicated to harvesting crops.",
+
+    "Las características meteorológicas pueden variar dependiendo de la franja climática.":
+    "Weather characteristics may vary depending on the climate zone.",
+
+    // PERÍODO
+    "Período y duración del otoño": "Period and duration of autumn",
+    "Desde el punto de vista astronómico, el otoño está comprendido entre el equinoccio de otoño (22 o 23 de septiembre en el hemisferio norte y 20 o 21 de marzo en el hemisferio sur) y el solsticio de invierno (21 o 22 de diciembre en el hemisferio norte y 20 o 21 de junio en el hemisferio sur).":
+    "From an astronomical perspective, autumn spans from the autumn equinox (September 22 or 23 in the Northern Hemisphere and March 20 or 21 in the Southern Hemisphere) to the winter solstice (December 21 or 22 in the Northern Hemisphere and June 20 or 21 in the Southern Hemisphere).",
+
+    "En este período, el sol pasa de repartir su luz de manera equitativa entre los hemisferios (equinoccio proviene del latín aequus noctis, “noches iguales”, ya que en ese lapso el día y la noche duran lo mismo) a iluminar mayoritariamente uno de los dos. Este movimiento aparente del sol culmina en el solsticio de invierno, cuando uno de los hemisferios recibe la menor cantidad de luz solar del año.":
+    "During this period, the Sun shifts from distributing its light equally between hemispheres (equinox comes from the Latin *aequus noctis*, “equal nights”) to illuminating predominantly one of them. This apparent movement culminates in the winter solstice, when one hemisphere receives the least sunlight of the year.",
+
+    "Al igual que el resto de las estaciones, el otoño dura aproximadamente tres meses.":
+    "Like the other seasons, autumn lasts approximately three months.",
+
+    // SIMBOLOS
+    "Simbología del otoño": "Symbolism of autumn",
+    "El otoño es representado de distintas maneras dependiendo de la cultura, pero en general las hojas caídas constituyen el símbolo universal de la época, especialmente si son de colores amarillos, marrones o rojizos. Los paraguas y la vestimenta de lluvia también son comunes identificadores de esta temporada, ya que el cambio climático suele traer consigo abundantes lluvias.":
+    "Autumn is represented in different ways depending on the culture, but fallen leaves—especially yellow, brown, or red ones—are the universal symbol of this season. Umbrellas and rain clothing are also common symbols since climate change usually brings abundant rainfall.",
+
+    "Para la mayoría de los pueblos originarios de América, el otoño está directamente relacionado con los ciclos de la agricultura. Los incas celebraban la llegada de esta estación con festividades relacionadas con la cosecha, especialmente del maíz y las papas. Estos rituales estaban dedicados a la Pachamama (Madre Tierra) y a Inti (el dios del Sol), como agradecimiento por las cosechas abundantes.":
+    "For most Indigenous peoples of the Americas, autumn is directly linked to agricultural cycles. The Incas celebrated the arrival of this season with harvest-related festivities, especially for corn and potatoes. These rituals were dedicated to Pachamama (Mother Earth) and Inti (the Sun god) as a gesture of gratitude for abundant harvests.",
+
+    "Para los mayas, los ciclos estacionales también estaban relacionados con la agricultura, en particular con el maíz, y las ceremonias de agradecimiento por las cosechas se realizaban igualmente durante los meses de otoño.":
+    "For the Maya, seasonal cycles were also tied to agriculture, particularly corn. Their harvest thanksgiving ceremonies were also carried out during the autumn months.",
+
+    // Otras estaciones
+    "Las otras estaciones del año": "The other seasons of the year",
+    "Las estaciones son las cuatro etapas en las que se divide el año, cada una de tres meses de duración y asociada a procesos climáticos y astronómicos diferentes.":
+    "The seasons are the four stages into which the year is divided, each lasting three months and associated with different climatic and astronomical processes.",
+
+    "Además del otoño, las otras estaciones del año son:": 
+    "Besides autumn, the other seasons of the year are:",
+
+    "Primavera. Es la época de florecimiento de los árboles y las plantas, el paulatino ascenso de la temperatura y el reverdecimiento de la naturaleza. Además, aumentan la duración de los días y las horas de sol. Tiene lugar en el hemisferio norte en los meses de marzo, abril y mayo, y en el hemisferio sur en septiembre, octubre y noviembre.":
+    "Spring. The season when trees and plants bloom, temperatures gradually rise, and nature becomes green again. Daylight hours also increase. It occurs from March to May in the Northern Hemisphere and from September to November in the Southern Hemisphere.",
+
+    "Verano. Es la época de más calor y mayor duración de las horas de sol. Se trata de la estación en la que se produce el descanso vacacional en la mayoría de las culturas. Tiene lugar en el hemisferio norte en los meses de junio, julio y agosto, y en el hemisferio sur en diciembre, enero y febrero.":
+    "Summer. The warmest season with the longest daylight hours. It is also the vacation period in most cultures. It occurs from June to August in the Northern Hemisphere and from December to February in the Southern Hemisphere.",
+
+    "Invierno. Es la época más fría del año, donde los días son más cortos y las noches largas. En esta estación suelen producirse heladas y nevadas. Tiene lugar en el hemisferio norte en los meses de diciembre, enero y febrero, y en el hemisferio sur en junio, julio y agosto.":
+    "Winter. The coldest season of the year, when days are shortest and nights longest. Frost and snowfall often occur. It happens from December to February in the Northern Hemisphere and from June to August in the Southern Hemisphere.",
+
+    // ÍNDICE
+    "ÍNDICE": "INDEX",
+    "1. ¿Qué es el otoño?": "1. What is autumn?",
+    "2. Características del otoño": "2. Characteristics of autumn",
+    "3. Período y duración del otoño": "3. Period and duration of autumn",
+    "4. Simbología del otoño": "4. Symbolism of autumn",
+    "5. Las otras estaciones del año": "5. The other seasons of the year",
+
+    // FAQ
+    "PREGUNTAS FRECUENTES": "FREQUENT QUESTIONS",
+    "1. ¿Qué causa la caída de las hojas?": "1. What causes leaves to fall?",
+    "Las hojas caen por la disminución de la luz solar y las bajas temperaturas.":
+    "Leaves fall due to reduced sunlight and lower temperatures.",
+
+    "2. ¿Por qué cambian de color las hojas?": "2. Why do leaves change color?",
+    "La clorofila desaparece y aparecen pigmentos amarillos, rojos y naranjas.":
+    "Chlorophyll disappears and yellow, red, and orange pigments appear.",
+
+    "3. ¿Cuánto dura el otoño?": "3. How long does autumn last?",
+    "Dura aproximadamente tres meses.":
+    "It lasts approximately three months.",
+
+    "4. ¿En qué meses ocurre el otoño?": "4. In which months does autumn occur?",
+    "De septiembre a noviembre en el norte y de marzo a mayo en el sur.":
+    "From September to November in the north and from March to May in the south.",
+
+    "5. ¿Qué hacen los animales en otoño?": "5. What do animals do in autumn?",
+    "Se preparan para el invierno almacenando comida o migrando.":
+    "They prepare for winter by storing food or migrating."
+  };
+
+  // 🔵 Función de traducción
+  function translatePage() {
+    const allTextElements = document.querySelectorAll("h1, h2, p, a, .faq-question, .faq-answer, .indice-title");
+
+    allTextElements.forEach(el => {
+      const text = el.innerText.trim();
+
+      if (spanish && dictionary[text]) {
+        el.innerText = dictionary[text];  // ES → EN
+      } else {
+        // EN → ES (búsqueda inversa)
+        const original = Object.entries(dictionary).find(([es, en]) => en === text);
+        if (original) el.innerText = original[0];
+      }
+    });
+
+    // Cambiar texto del botón
+    translateBtn.innerText = spanish ? "Translate to Spanish" : "Traducir a Inglés";
+
+    spanish = !spanish;
+  }
+
+  translateBtn.addEventListener("click", translatePage);
